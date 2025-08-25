@@ -7,10 +7,10 @@ interface FeatureCardProps {
 export default function FeatureCard({ title, description, className = "" }: FeatureCardProps) {
   return (
     <div className={`bg-white rounded-[30px] p-8 flex flex-col gap-3 ${className}`}>
-      <h3 className="text-black text-4xl font-bold leading-[54px]">
+      <h3 className="text-black text-4xl font-bold leading-[54px] whitespace-nowrap">
         {title}
       </h3>
-      <div className="w-full h-0.5 bg-[#c1fd35]" style={{backgroundColor: '#c1fd35', height: '2px'}}></div>
+      <div className="w-full bg-[#c1fd35]" style={{height: '2px'}}></div>
       <p className="text-black text-xl leading-relaxed">
         {description}
       </p>

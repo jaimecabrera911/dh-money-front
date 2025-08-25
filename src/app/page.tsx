@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import FeatureCard from "../components/FeatureCard";
 import FeatureCardMobile from "../components/FeatureCardMobile";
+import { Open_Sans } from "next/font/google";
+
+const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "700"] });
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#3a393e] overflow-x-hidden">
+    <div className={`${openSans.className} min-h-screen bg-[#3a393e] overflow-x-hidden`}>
       {/* Background with hero image */}
       <div 
         className="relative min-h-screen bg-cover bg-center bg-no-repeat flex flex-col"
@@ -23,7 +27,7 @@ export default function Home() {
             className="flex-shrink-0"
           />
           <div className="flex items-center ml-auto" style={{gap: '20px'}}>
-            <button className="inline-flex items-center justify-center border border-[#c1fd35] bg-[#201f22] text-[#c1fd35] rounded font-bold transition-colors" style={{
+            <Link href="/login" className="inline-flex items-center justify-center border border-[#c1fd35] bg-[#201f22] text-[#c1fd35] rounded font-bold transition-colors" style={{
               borderRadius: '5px',
               boxShadow: '0px 4px 4px 0px rgba(0, 0, 0, 0.1)',
               padding: '10px 19px',
@@ -34,8 +38,8 @@ export default function Home() {
               fontFamily: '"Open Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif'
             }}>
               Ingresar
-            </button>
-            <button className="inline-flex items-center justify-center bg-[#c1fd35] text-black rounded font-bold transition-colors" style={{
+            </Link>
+            <Link href="/register" className="inline-flex items-center justify-center bg-[#c1fd35] text-black rounded font-bold transition-colors" style={{
               borderRadius: '5px',
               boxShadow: '0px 4px 4px 0px rgba(0, 0, 0, 0.1)',
               padding: '10px 20px',
@@ -46,7 +50,7 @@ export default function Home() {
               fontFamily: '"Open Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", SimHei, Arial, Helvetica, sans-serif'
             }}>
               Crear cuenta
-            </button>
+            </Link>
           </div>
         </header>
 
@@ -101,7 +105,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="relative z-10 bg-[#3a393e] py-6 px-6 sm:px-12">
-        <p className="text-white text-base sm:text-lg">
+        <p className="text-[#c1fd35] text-base sm:text-lg">
           © 2022 Digital Money House
         </p>
       </footer>
