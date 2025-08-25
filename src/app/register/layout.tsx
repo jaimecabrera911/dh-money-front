@@ -1,7 +1,11 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function RegisterLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   return (
     <div className="min-h-screen w-full flex flex-col bg-white">
       {/* Header - mismo diseño base, con botón "Iniciar sesión" a la derecha */}
@@ -13,12 +17,14 @@ export default function RegisterLayout({ children }: { children: React.ReactNode
           height={33}
           className="flex-shrink-0"
         />
-        <Link
-          href="/login"
-          className="inline-flex items-center justify-center bg-[#3a393e] text-white rounded-[5px] h-10 px-4 shadow-[0px_2px_2px_rgba(0,0,0,0.15)] text-sm font-bold hover:bg-[#323135]"
-        >
-          Iniciar sesión
-        </Link>
+        {pathname !== '/register/success' && (
+          <Link
+            href="/login"
+            className="inline-flex items-center justify-center bg-[#3a393e] text-white rounded-[5px] h-10 px-4 shadow-[0px_2px_2px_rgba(0,0,0,0.15)] text-sm font-bold hover:bg-[#323135]"
+          >
+            Iniciar sesión
+          </Link>
+        )}
       </header>
 
       {children}
