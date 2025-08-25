@@ -142,7 +142,7 @@ export default function RegisterPage() {
 
           {/* Botón (columna derecha, junto al teléfono en md+) */}
           <div className="w-full">
-            <Button onClick={handleSubmit} variant="primary" className="w-full h-12 md:h-16">
+            <Button onClick={handleSubmit} variant="primary" className="w-full h-12 md:h-14">
               Crear cuenta
             </Button>
           </div>
