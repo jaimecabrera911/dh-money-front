@@ -3,8 +3,8 @@ import Image from 'next/image';
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen w-full flex flex-col bg-white">
-      {/* Header (mantiene código y diseño existentes) */}
-      <header className="bg-[#c1fd35] px-5 py-5 flex items-center justify-between h-16 w-full">
+      {/* Header (mantiene diseño, se remueve placeholder derecho) */}
+      <header className="bg-[#c1fd35] px-5 py-5 flex items-center h-16 w-full">
         <Image
           src="/logo.svg"
           alt="Digital Money House Logo"
@@ -12,9 +12,6 @@ export default function LoginLayout({ children }: { children: React.ReactNode })
           height={33}
           className="flex-shrink-0"
         />
-        <div className="bg-[#c1fd35] rounded-md px-5 py-2.5 h-10 flex items-center justify-center">
-          <span className="text-white text-sm font-bold font-['Open_Sans']"></span>
-        </div>
       </header>
 
       {children}
