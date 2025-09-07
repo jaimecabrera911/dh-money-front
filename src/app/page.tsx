@@ -1,80 +1,71 @@
-import Image from "next/image";
-import Link from "next/link";
-import FeatureCard from "../components/FeatureCard";
-import FeatureCardMobile from "../components/FeatureCardMobile";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import { Open_Sans } from "next/font/google";
 
 const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "700"] });
 
 export default function Home() {
   return (
-    <div className={`${openSans.className} min-h-screen bg-[#3a393e] overflow-x-hidden`}>
-      {/* Background with hero image */}
-      <div 
-        className="relative min-h-screen bg-cover bg-center bg-no-repeat flex flex-col"
-        style={{
-          backgroundImage: 'url(/background.png)'
-        }}
-      >
-        {/* Header */}
-        <Header isAuthenticated={false} />
+    <div 
+      className="min-h-screen w-screen relative overflow-hidden" 
+      style={{ 
+        backgroundColor: '#000000',
+        backgroundImage: 'url(/background.png)',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center center',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+        height: '100vh',
+        width: '100vw'
+      }}
+    >
+      {/* Header - Outside of main content */}
+      <Header/>
+      
+      {/* Content */}
+      <div className="relative z-10 min-h-screen w-full flex flex-col pt-16">
 
-        {/* Main content wrapper */}
-        <div className="relative w-full max-w-[1440px] mx-auto h-[520px] sm:h-[600px] lg:h-[540px] px-4 sm:px-0 flex-1">
-          {/* Hero section */}
-          <div className="absolute top-0 left-0 w-full h-full bg-[#3a393e26] px-6 sm:px-12 pt-24 sm:pt-28 pb-14 sm:pb-20 flex flex-col justify-start z-10">
-            <h1 className="text-white text-4xl md:text-5xl lg:text-5xl leading-tight md:leading-[58px] max-w-[520px] mb-4 md:mb-6">
+        {/* Hero Content */}
+        <div className="flex-1 flex items-center justify-start px-6 mb-40 md:mb-0">
+          <div id="hero-content" className="max-w-md">
+            <h1 className="text-3xl lg:text-4xl font-bold text-white mb-2 leading-tight">
               De ahora en adelante, hacés más con tu dinero
             </h1>
-            <p className="text-[#c1fd35] text-3xl md:text-4xl lg:text-[34px] leading-tight md:leading-[50px]">
-              <span className="font-normal">Tu nueva </span>
-              <span className="font-bold">billetera virtual</span>
-            </p>
-          </div>
-
-          {/* Green bottom section - Desktop */}
-          <div className="hidden lg:block absolute bottom-[-121px] left-0 w-full h-[148px] bg-[#c1fd35] rounded-t-[30px] shadow-lg"></div>
-
-          {/* Green rounded background - Mobile/Tablet */}
-          <div className="lg:hidden absolute left-0 w-full bg-[#c1fd35] rounded-t-[30px] shadow-lg z-[5] top-[360px] sm:top-[420px] md:top-[460px] h-[520px] sm:h-[560px]"></div>
-
-          {/* Feature cards - Desktop layout */}
-          <div className="hidden lg:block">
-            <FeatureCard
-              title="Transferí dinero"
-              description="Desde Digital Money House vas a poder transferir dinero a otras cuentas, asi como también recibir transferencias y nuclear tu capital en nuestra billetera virtual"
-              className="absolute bottom-[-94px] left-[213px] w-[500px] h-[246px]"
-            />
-
-            <FeatureCard
-              title="Pago de servicios"
-              description="Pagá mensualmente los servicios en 3 simples clicks. Facil, rápido y conveniente. Olvidate de las facturas en papel"
-              className="absolute bottom-[-94px] left-[726px] w-[500px] h-[246px]"
-            />
+            <p className="text-xl font-semibold text-lime-400">Tu nueva billetera virtual</p>
           </div>
         </div>
 
-        {/* Feature cards - Mobile/Tablet layout */}
-        <div className="lg:hidden relative z-20 mt-8 px-4 space-y-6 mb-24">
-          <FeatureCardMobile
-            title="Transferí dinero"
-            description="Desde Digital Money House vas a poder transferir dinero a otras cuentas, asi como también recibir transferencias y nuclear tu capital en nuestra billetera virtual"
-          />
+        {/* Feature Cards */}
+        <div className="relative">
+          <div className="absolute bottom-16 left-0 right-0 z-20">
+            <div className="max-w-5xl mx-auto px-6 grid gap-8 lg:grid-cols-2">
+              {/* Transfer Money Card */}
+              <div className="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 className="text-xl font-bold text-gray-900 mb-3">Transferí dinero</h2>
+                <div className="w-full h-0.5 bg-lime-400 mb-4"></div>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Desde Digital Money House vas a poder transferir dinero a otras cuentas, así como también recibir
+                  transferencias y nuclear tu capital en nuestra billetera virtual
+                </p>
+              </div>
 
-          <FeatureCardMobile
-            title="Pago de servicios"
-            description="Pagá mensualmente los servicios en 3 simples clicks. Facil, rápido y conveniente. Olvidate de las facturas en papel"
-          />
+              {/* Service Payments Card */}
+              <div className="bg-white rounded-2xl p-6 shadow-lg">
+                <h2 className="text-xl font-bold text-gray-900 mb-3">Pago de servicios</h2>
+                <div className="w-full h-0.5 bg-lime-400 mb-4"></div>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Pagá mensualmente los servicios en 3 simples clicks. Fácil, rápido y conveniente. Olvidate de las
+                  facturas en papel
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full bg-lime-400 py-16 relative z-10 rounded-t-3xl h-[386px] md:h-[300px] lg:h-auto"></div>
+
+          <Footer/>
         </div>
       </div>
-
-      {/* Spacer for desktop cards */}
-      <div className="hidden lg:block h-32"></div>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }
