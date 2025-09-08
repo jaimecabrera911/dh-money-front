@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Sidebar() {
+  const pathname = usePathname();
   const menuItems = [
     { name: "Inicio", href: "/dashboard" },
     { name: "Actividad", href: "/dashboard/activities" },
@@ -19,7 +23,9 @@ export default function Sidebar() {
             <li key={index}>
               <Link 
                 href={item.href}
-                className="block w-full text-left px-4 py-3 text-black font-normal hover:font-bold transition-all duration-200"
+                className={`block w-full text-left px-4 py-3 text-black transition-all duration-200 ${
+                  pathname === item.href ? 'font-black' : 'font-normal hover:font-bold'
+                }`}
                 style={{
                   fontSize: '16px',
                   color: '#000000',
