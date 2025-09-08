@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Button from '@/components/Button';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
 
 export default function LoginAuth() {
   // Steps: 'email' -> 'password'
@@ -44,7 +45,7 @@ export default function LoginAuth() {
     console.log("RES", res)
 
     if (res?.error) {
-      alert(res.error)
+      toast.error('Credenciales incorrectas. Por favor, verificá tu email y contraseña.');
     } else {
       router.push("/dashboard")
     }
