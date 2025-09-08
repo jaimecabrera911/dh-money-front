@@ -17,7 +17,7 @@ export default function Home() {
       }}
     >
       {/* Header - Outside of main content */}
-      <Header/>
+      <Header homeHref="/" />
       
       {/* Content */}
       <div className="relative z-10 min-h-screen w-full flex flex-col pt-16">

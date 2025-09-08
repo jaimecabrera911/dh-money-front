@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function Sidebar() {
   const menuItems = [
     { name: "Inicio", href: "/dashboard" },
-    { name: "Actividad", href: "/dashboard/activity" },
+    { name: "Actividad", href: "/dashboard/activities" },
     { name: "Tu perfil", href: "/dashboard/profile" },
     { name: "Cargar dinero", href: "/dashboard/load-money" },
     { name: "Pagar servicios", href: "/dashboard/pay-services" },

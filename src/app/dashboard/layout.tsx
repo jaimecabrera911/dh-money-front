@@ -37,7 +37,7 @@ function DashboardLayout({ children, userName = "Mauricio Brito" }: DashboardLay
     }
     return (
         <div className="h-screen flex flex-col overflow-hidden">
-            <Header isAuthenticated={true} userName={userName} />
+            <Header isAuthenticated={true} userName={userName} homeHref="/dashboard" />
             <div className="flex flex-1 overflow-hidden">
                 <Sidebar />
                 <main className="flex-1 ml-64 pt-16 bg-gray-50 overflow-y-auto">

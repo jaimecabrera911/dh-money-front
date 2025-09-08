@@ -11,7 +11,7 @@ export default function DashboardLayout({ children, userName = "Usuario" }: Dash
   return (
     <div className="h-screen flex flex-col overflow-hidden">
       {/* Header fijo */}
-      <Header isAuthenticated={true} userName={userName} />
+      <Header isAuthenticated={true} userName={userName} homeHref="/dashboard" />
       
       {/* Contenedor principal con sidebar y contenido */}
       <div className="flex flex-1 overflow-hidden">
