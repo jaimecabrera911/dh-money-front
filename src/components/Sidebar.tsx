@@ -12,7 +12,7 @@ export default function Sidebar() {
   ];
 
   return (
-    <aside className="fixed left-0 top-16 h-[calc(100vh-4rem-120px)] w-64 bg-[#c1fd35] z-40 overflow-y-auto">
+    <aside className="fixed left-0 top-16 bottom-0 w-64 bg-[#c1fd35] z-0 overflow-y-auto">
       <nav className="p-4">
         <ul className="space-y-2">
           {menuItems.map((item, index) => (

@@ -4,7 +4,7 @@ import React from 'react';
 
 interface ButtonProps {
   children: React.ReactNode;
-  onClick: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void | Promise<void>;
   variant?: 'primary' | 'secondary';
   className?: string;
   style?: React.CSSProperties;

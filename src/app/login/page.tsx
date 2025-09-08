@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import Image from 'next/image';
 import Button from '@/components/Button';
+import { signIn } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 export default function LoginAuth() {
   // Steps: 'email' -> 'password'
@@ -16,6 +17,8 @@ export default function LoginAuth() {
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
 
+  const router = useRouter()
+
   const handleEmailContinue = () => {
     // Validación mínima segura en cliente: campo requerido
     if (!email.trim()) {
@@ -26,13 +29,25 @@ export default function LoginAuth() {
     setStep('password');
   };
 
-  const handlePasswordContinue = () => {
-    // Validación de contraseña: debe ser exactamente "123456"
-    if (password !== '123456') {
-      setPasswordError('Contraseña incorrecta. Vuelve a intentarlo');
-      return;
-    }
+  const handlePasswordContinue = async (e: React.MouseEvent<HTMLButtonElement>) => {
+
     setPasswordError('');
+    e.preventDefault()
+    const res = await signIn("credentials", {
+      redirect: false,
+      email,
+      password,
+    })
+
+    console.log("CREDENTIALS",email,password)
+
+    console.log("RES", res)
+
+    if (res?.error) {
+      alert(res.error)
+    } else {
+      router.push("/dashboard")
+    }
     // Aquí podrías redirigir al panel/home. Si querés, decime la ruta y lo implemento.
   };
 
@@ -97,6 +112,7 @@ export default function LoginAuth() {
             <>
               <div className="relative">
                 <input
+                  title='password'
                   type="password"
                   value={password}
                   onChange={(e) => {

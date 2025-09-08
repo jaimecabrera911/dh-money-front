@@ -1,8 +1,5 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { Open_Sans } from "next/font/google";
-
-const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "700"] });
 
 export default function Home() {
   return (

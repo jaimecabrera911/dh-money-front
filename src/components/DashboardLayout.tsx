@@ -9,16 +9,24 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ children, userName = "Usuario" }: DashboardLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="h-screen flex flex-col overflow-hidden">
+      {/* Header fijo */}
       <Header isAuthenticated={true} userName={userName} />
-      <div className="flex flex-1">
+      
+      {/* Contenedor principal con sidebar y contenido */}
+      <div className="flex flex-1 overflow-hidden">
+        {/* Sidebar fijo */}
         <Sidebar />
-        <main className="flex-1 ml-64 pt-16 bg-gray-50">
-          <div className="p-6">
+        
+        {/* Área de contenido scrolleable */}
+        <main className="flex-1 ml-64 bg-gray-50 flex flex-col">
+          <div className="flex-1 overflow-y-auto p-6">
             {children}
           </div>
         </main>
       </div>
+      
+      {/* Footer fijo al final de la pantalla */}
       <Footer />
     </div>
   );
