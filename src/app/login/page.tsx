@@ -17,6 +17,9 @@ export default function LoginAuth() {
   // Password state and validation
   const [password, setPassword] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  
+  // Loading state
+  const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter()
 
@@ -31,25 +34,31 @@ export default function LoginAuth() {
   };
 
   const handlePasswordContinue = async (e: React.MouseEvent<HTMLButtonElement>) => {
-
     setPasswordError('');
-    e.preventDefault()
-    const res = await signIn("credentials", {
-      redirect: false,
-      email,
-      password,
-    })
+    e.preventDefault();
+    
+    setIsLoading(true);
+    
+    try {
+      const res = await signIn("credentials", {
+        redirect: false,
+        email,
+        password,
+      });
 
-    console.log("CREDENTIALS",email,password)
+      console.log("CREDENTIALS",email,password);
+      console.log("RES", res);
 
-    console.log("RES", res)
-
-    if (res?.error) {
-      toast.error('Credenciales incorrectas. Por favor, verificá tu email y contraseña.');
-    } else {
-      router.push("/dashboard")
+      if (res?.error) {
+        toast.error('Credenciales incorrectas. Por favor, verificá tu email y contraseña.');
+      } else {
+        router.push("/dashboard");
+      }
+    } catch (error) {
+      toast.error('Error al iniciar sesión. Intentá nuevamente.');
+    } finally {
+      setIsLoading(false);
     }
-    // Aquí podrías redirigir al panel/home. Si querés, decime la ruta y lo implemento.
   };
 
   return (
@@ -129,8 +138,16 @@ export default function LoginAuth() {
                 onClick={handlePasswordContinue}
                 variant="primary"
                 className="w-full h-16 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.1)]"
+                disabled={isLoading}
               >
-                Continuar
+                {isLoading ? (
+                  <div className="flex items-center justify-center gap-2">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    Validando...
+                  </div>
+                ) : (
+                  'Continuar'
+                )}
               </Button>
 
               {passwordError && (
