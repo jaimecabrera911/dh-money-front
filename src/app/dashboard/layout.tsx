@@ -7,16 +7,14 @@ import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { LoadingScreen } from '@/components/LoadinfScreen';
 
-
 interface DashboardLayoutProps {
     children: React.ReactNode;
     userName?: string;
 }
 
-function DashboardLayout({ children, userName = "Mauricio Brito" }: DashboardLayoutProps) {
-
+function DashboardLayout({ children }: DashboardLayoutProps) {
     const router = useRouter()
-    const { status } = useSession()
+    const { data: session, status } = useSession() // Obtener session completa
 
     useEffect(() => {
         if (status === 'unauthenticated') {
@@ -35,9 +33,18 @@ function DashboardLayout({ children, userName = "Mauricio Brito" }: DashboardLay
     if (status === 'unauthenticated') {
         return null
     }
+
+    // Acceder a los datos del usuario
+    const userName = `${session?.user?.firstName || ''} ${session?.user?.lastName || ''}`.trim() || "Usuario";
+
+
     return (
         <div className="h-screen flex flex-col overflow-hidden">
-            <Header isAuthenticated={true} userName={userName} homeHref="/dashboard" />
+            <Header 
+                isAuthenticated={true} 
+                userName={userName} 
+                homeHref="/dashboard" 
+            />
             <div className="flex flex-1 overflow-hidden">
                 <Sidebar />
                 <main className="flex-1 ml-64 pt-16 bg-gray-50 overflow-y-auto">

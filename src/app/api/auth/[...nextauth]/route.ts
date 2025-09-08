@@ -45,7 +45,18 @@ const handler = NextAuth({
           }
           
           console.log("✅ [NextAuth] Authentication successful");
-          return responseData;
+          const user={
+            id: responseData.user.id,
+            dni: responseData.user.dni,
+            firstName: responseData.user.firstname,
+            lastName: responseData.user.lastname,
+            email: responseData.user.email,
+            image: responseData.user.image,
+            username: responseData.user.username,
+            phone: responseData.user.phone,
+          }
+          
+          return user
         } catch (error) {
           console.error("💥 [NextAuth] Error during authentication:", error);
           return null;
