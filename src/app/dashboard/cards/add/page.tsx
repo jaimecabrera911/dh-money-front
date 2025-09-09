@@ -55,7 +55,7 @@ export default function CreditCardForm() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
+    <div className="flex flex-col items-center mt-12 min-h-screen">
       {/* Tarjeta */}
       <div
         className={`w-[420px] h-[240px] rounded-xl shadow-2xl mb-6 flex flex-col justify-between p-6 transition-colors duration-300
