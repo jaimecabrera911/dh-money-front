@@ -38,3 +38,23 @@ export const getTransactions = async (accountId: number, page: number = 1, limit
     const data = await transactionsData.json();
     return data;
 }
+
+/**
+ * Obtiene los datos de la cuenta desde el cliente
+ * @returns Promise con los datos de la cuenta
+ */
+export async function getAccountClient() {
+  const response = await fetch('/api/account', {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+    throw new Error(errorData.error || `Failed to fetch account: ${response.statusText}`);
+  }
+
+  return response.json();
+}
