@@ -1,8 +1,40 @@
 "use client"
 
 import { Search, SlidersHorizontal, ChevronRight } from "lucide-react"
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { getTransactions } from "@/services/transactions-service"
+
+type Transaction = {
+  id: number;
+  accountId: number;
+  amount: number;
+  type: string;
+  description: string;
+  origin: string | null;
+  destination: string | null;
+  dated: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type TransactionsResponse = {
+  transactions: Transaction[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+};
+
+type Activity = {
+  id: number;
+  description: string;
+  amount: string;
+  date: string;
+  dateObj: Date;
+};
 
 export default function ActivityPage() {
   const router = useRouter()
@@ -10,150 +42,70 @@ export default function ActivityPage() {
   const [selectedPeriod, setSelectedPeriod] = useState("ultimo-ano")
   const [searchTerm, setSearchTerm] = useState("")
   const [currentPage, setCurrentPage] = useState(1)
+  const [activities, setActivities] = useState<Activity[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
   const itemsPerPage = 4
 
-  const activities = [
-    {
-      id: 1,
-      description: "Transferiste a Rodrigo",
-      amount: "-$ 1265,57",
-      date: "sábado",
-      dateObj: new Date(2024, 11, 7),
-    },
-    {
-      id: 2,
-      description: "Transfereriste a Consorcio",
-      amount: "-$ 1265,57",
-      date: "viernes",
-      dateObj: new Date(2024, 11, 6),
-    },
-    {
-      id: 3,
-      description: "Ingresaste dinero",
-      amount: "-$ 1265,57",
-      date: "jueves",
-      dateObj: new Date(2024, 11, 5),
-    },
-    {
-      id: 4,
-      description: "Te transfirieron dinero",
-      amount: "-$ 1265,57",
-      date: "miércoles",
-      dateObj: new Date(2024, 11, 4),
-    },
-    {
-      id: 5,
-      description: "Transferiste a María",
-      amount: "-$ 850,25",
-      date: "martes",
-      dateObj: new Date(2024, 11, 3),
-    },
-    {
-      id: 6,
-      description: "Pago de servicios",
-      amount: "-$ 1890,45",
-      date: "lunes",
-      dateObj: new Date(2024, 11, 2),
-    },
-    {
-      id: 7,
-      description: "Recarga de celular",
-      amount: "-$ 500,00",
-      date: "domingo",
-      dateObj: new Date(2024, 11, 1),
-    },
-    {
-      id: 8,
-      description: "Transferiste a Carlos",
-      amount: "-$ 750,80",
-      date: "sábado",
-      dateObj: new Date(2024, 10, 30),
-    },
-    {
-      id: 9,
-      description: "Cobro de sueldo",
-      amount: "+$ 45000,00",
-      date: "viernes",
-      dateObj: new Date(2024, 10, 29),
-    },
-    {
-      id: 10,
-      description: "Compra en supermercado",
-      amount: "-$ 3250,60",
-      date: "jueves",
-      dateObj: new Date(2024, 10, 28),
-    },
-    {
-      id: 11,
-      description: "Transferiste a Ana",
-      amount: "-$ 1200,00",
-      date: "miércoles",
-      dateObj: new Date(2024, 10, 27),
-    },
-    {
-      id: 12,
-      description: "Pago de alquiler",
-      amount: "-$ 25000,00",
-      date: "martes",
-      dateObj: new Date(2024, 10, 26),
-    },
-    {
-      id: 13,
-      description: "Te transfirieron dinero",
-      amount: "+$ 2800,50",
-      date: "lunes",
-      dateObj: new Date(2024, 10, 25),
-    },
-    {
-      id: 14,
-      description: "Compra online",
-      amount: "-$ 1450,30",
-      date: "domingo",
-      dateObj: new Date(2024, 10, 24),
-    },
-    {
-      id: 15,
-      description: "Transferiste a Pedro",
-      amount: "-$ 950,75",
-      date: "sábado",
-      dateObj: new Date(2024, 10, 23),
-    },
-    {
-      id: 16,
-      description: "Pago de tarjeta",
-      amount: "-$ 8500,00",
-      date: "viernes",
-      dateObj: new Date(2024, 10, 22),
-    },
-    {
-      id: 17,
-      description: "Ingresaste dinero",
-      amount: "+$ 10000,00",
-      date: "jueves",
-      dateObj: new Date(2024, 10, 21),
-    },
-    {
-      id: 18,
-      description: "Transferiste a Laura",
-      amount: "-$ 1800,25",
-      date: "miércoles",
-      dateObj: new Date(2024, 10, 20),
-    },
-    {
-      id: 19,
-      description: "Pago de combustible",
-      amount: "-$ 4200,80",
-      date: "martes",
-      dateObj: new Date(2024, 10, 19),
-    },
-    {
-      id: 20,
-      description: "Te transfirieron dinero",
-      amount: "+$ 1500,00",
-      date: "lunes",
-      dateObj: new Date(2024, 10, 18),
-    },
-  ]
+  // Helper function to transform transaction to activity format
+  const transformTransactionToActivity = (transaction: Transaction): Activity => {
+    const dateObj = new Date(transaction.dated)
+    const dayNames = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
+    const dayName = dayNames[dateObj.getDay()]
+    
+    let description = ''
+    switch (transaction.type) {
+      case 'transfer':
+        description = transaction.destination 
+          ? `Transferiste a ${transaction.destination}`
+          : 'Transferencia'
+        break
+      case 'deposit':
+        description = transaction.origin 
+          ? `Ingresaste dinero desde ${transaction.origin}`
+          : 'Ingresaste dinero'
+        break
+      case 'service_payment':
+        description = transaction.destination 
+          ? `Pago a ${transaction.destination}`
+          : 'Pago de servicio'
+        break
+      default:
+        description = transaction.description || 'Transacción'
+    }
+    
+    const amount = transaction.amount >= 0 
+      ? `+$ ${Math.abs(transaction.amount).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
+      : `-$ ${Math.abs(transaction.amount).toLocaleString('es-AR', { minimumFractionDigits: 2 })}`
+    
+    return {
+      id: transaction.id,
+      description,
+      amount,
+      date: dayName,
+      dateObj
+    }
+  }
+
+  // Fetch transactions on component mount
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+        const data: TransactionsResponse = await getTransactions(1, 1, 50) // Fetch more transactions for better filtering
+        const transformedActivities = data.transactions.map(transformTransactionToActivity)
+        setActivities(transformedActivities)
+      } catch (err) {
+        console.error('Error fetching transactions:', err)
+        setError('Error al cargar las transacciones')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchTransactions()
+  }, [])
 
   const filterOptions = [
     { id: "hoy", label: "Hoy" },
@@ -313,31 +265,45 @@ export default function ActivityPage() {
           </div>
 
           <div className="divide-y divide-gray-100">
-            {currentActivities.map((activity) => (
-              <div
-                key={activity.id}
-                onClick={() => handleActivityClick(activity.id)}
-                className="p-6 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 bg-lime-400 rounded-full"></div>
-                  <span className="text-gray-900 font-medium">{activity.description}</span>
-                </div>
-                <div className="text-right">
-                  <div className="text-gray-900 font-semibold">{activity.amount}</div>
-                  <div className="text-gray-400 text-sm">{activity.date}</div>
+            {loading ? (
+              <div className="p-12 text-center text-gray-500">
+                <div className="flex justify-center items-center gap-2">
+                  <div className="w-4 h-4 border-2 border-lime-400 border-t-transparent rounded-full animate-spin"></div>
+                  Cargando actividad...
                 </div>
               </div>
-            ))}
-            {filteredActivities.length === 0 && (
+            ) : error ? (
+              <div className="p-12 text-center text-red-500">
+                {error}
+              </div>
+            ) : currentActivities.length > 0 ? (
+              currentActivities.map((activity) => (
+                <div
+                  key={activity.id}
+                  onClick={() => handleActivityClick(activity.id)}
+                  className="p-6 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-lime-400 rounded-full"></div>
+                    <span className="text-gray-900 font-medium">{activity.description}</span>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-gray-900 font-semibold">{activity.amount}</div>
+                    <div className="text-gray-400 text-sm">{activity.date}</div>
+                  </div>
+                </div>
+              ))
+            ) : (
               <div className="p-12 text-center text-gray-500">
-                No se encontraron actividades que coincidan con tu búsqueda o filtros.
+                {searchTerm || selectedPeriod !== "ultimo-ano" 
+                  ? "No se encontraron actividades que coincidan con tu búsqueda o filtros."
+                  : "No hay actividad reciente para mostrar."}
               </div>
             )}
           </div>
 
           {/* Pagination */}
-          {filteredActivities.length > 0 && (
+          {!loading && !error && filteredActivities.length > 0 && totalPages > 1 && (
             <div className="p-6 border-t border-gray-100">
               <div className="flex justify-center gap-2">
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (

@@ -57,7 +57,7 @@ export default function ActivityDetailPage() {
         {/* Action buttons */}
         <div className="flex gap-4 mt-6">
           <button
-            onClick={() => router.push("/")}
+            onClick={() => router.push("/dashboard/activities")}
             className="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-semibold py-4 rounded-xl transition-colors"
           >
             Ir al inicio
