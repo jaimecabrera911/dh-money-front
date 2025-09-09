@@ -9,8 +9,8 @@ export default function Dashboard() {
                 <ResumeCard/>
             </div>
             <div className="flex justify-center gap-4 mb-6">
-                <CustomButton href="/dashboard" text="Cargar Dinero"/>
-                <CustomButton href="/dashboard" text="Pago de servicios"/>
+                <CustomButton href="/dashboard/load-money" text="Cargar Dinero"/>
+                <CustomButton href="/dashboard/services" text="Pago de servicios"/>
             </div>
             <div>
                 <ActivityCard/>

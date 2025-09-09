@@ -81,3 +81,24 @@ export type Card = {
 };
 
 export type CardsResponse = Card[];
+
+/**
+ * Obtiene las tarjetas desde el cliente
+ * @param accountId - ID de la cuenta
+ * @returns Promise con las tarjetas de la cuenta
+ */
+export async function getCardsClient(accountId: number) {
+  const response = await fetch(`/api/cards?accountId=${accountId}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+    throw new Error(errorData.error || `Failed to fetch cards: ${response.statusText}`);
+  }
+
+  return await response.json();
+}
