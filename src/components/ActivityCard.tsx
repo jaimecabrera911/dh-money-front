@@ -31,13 +31,16 @@ type TransactionsResponse = {
 
 export default function ActivityCard() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [filteredTransactions, setFilteredTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const fetchTransactions = async () => {
       try {
-        const data: TransactionsResponse = await getTransactions(1, 1, 4);
+        const data: TransactionsResponse = await getTransactions(1, 1, 10);
         setTransactions(data.transactions);
+        setFilteredTransactions(data.transactions);
       } catch (error) {
         console.error("Error fetching transactions:", error);
       } finally {
@@ -47,6 +50,24 @@ export default function ActivityCard() {
 
     fetchTransactions();
   }, []);
+
+  // Filtrar transacciones basándose en el término de búsqueda
+  useEffect(() => {
+    if (!searchTerm.trim()) {
+      setFilteredTransactions(transactions);
+    } else {
+      const filtered = transactions.filter((transaction) => {
+        const searchLower = searchTerm.toLowerCase();
+        return (
+          transaction.description.toLowerCase().includes(searchLower) ||
+          (transaction.origin && transaction.origin.toLowerCase().includes(searchLower)) ||
+          (transaction.destination && transaction.destination.toLowerCase().includes(searchLower)) ||
+          getTransactionTitle(transaction).toLowerCase().includes(searchLower)
+        );
+      });
+      setFilteredTransactions(filtered);
+    }
+  }, [searchTerm, transactions]);
 
   const formatAmount = (amount: number) => {
     const sign = amount >= 0 ? "+" : "-";
@@ -94,14 +115,23 @@ export default function ActivityCard() {
 
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 w-full">
-      <SearchInput className="mb-6"/>
+      <SearchInput 
+        className="mb-6"
+        value={searchTerm}
+        onChange={setSearchTerm}
+      />
       {/* Header */}
       <h2 className="text-lg font-bold mb-2 text-black">Tu actividad</h2>
       <hr className="mb-4" />
 
       {/* Lista de actividades */}
       <ul className="space-y-4">
-        {transactions.map((transaction) => (
+        {filteredTransactions.length === 0 && searchTerm.trim() ? (
+          <li className="text-center text-gray-500 py-8">
+            No se encontraron transacciones que coincidan con tu búsqueda
+          </li>
+        ) : (
+          filteredTransactions.map((transaction) => (
           <li
             key={transaction.id}
             className="flex items-center justify-between border-b pb-4 last:border-b-0 last:pb-0"
@@ -121,7 +151,8 @@ export default function ActivityCard() {
               </p>
             </div>
           </li>
-        ))}
+          ))
+        )}
       </ul>
 
       {/* Footer */}
