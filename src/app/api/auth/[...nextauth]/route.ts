@@ -1,10 +1,8 @@
 import { env } from "@/config/env";
-import NextAuth from "next-auth";
+import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 
-console.log("🚀 [NextAuth] Handler initialized");
-
-const handler = NextAuth({
+export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -13,20 +11,16 @@ const handler = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        console.log("🔐 [NextAuth] Authorize function called");
-        console.log("📧 [NextAuth] Credentials received:", credentials);
         
         if (!credentials?.email || !credentials?.password) {
-          console.log("❌ [NextAuth] Missing credentials");
           throw new Error("Faltan credenciales");
         }
 
         const url = env.externalApi.url;
-        console.log("🌐 [NextAuth] Making request to:", `${url}/login`);
     
 
         try {
-          const response = await fetch(`${url}/login`, {
+          const response = await fetch(`${url}/auth/login`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -39,12 +33,13 @@ const handler = NextAuth({
 
           
           const responseData = await response.json();
+
+          console.log("TOKEN",responseData.token);
           
           if (!response.ok) {
             return null;
           }
           
-          console.log("✅ [NextAuth] Authentication successful");
           const user={
             id: responseData.user.id,
             dni: responseData.user.dni,
@@ -54,8 +49,10 @@ const handler = NextAuth({
             image: responseData.user.image,
             username: responseData.user.username,
             phone: responseData.user.phone,
+            accessToken: responseData.token,
           }
           
+          console.log("USER",user);
           return user
         } catch (error) {
           console.error("💥 [NextAuth] Error during authentication:", error);
@@ -64,6 +61,30 @@ const handler = NextAuth({
       },
     }),
   ],
+  callbacks: {
+    async jwt({ token, user }) {
+      // Persist the OAuth access_token to the token right after signin
+      if (user) {
+        token.accessToken = user.accessToken;
+        token.id = user.id;
+        token.firstName = user.firstName;
+        token.lastName = user.lastName;
+        token.username = user.username;
+        token.dni = user.dni;
+        token.phone = user.phone;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      // Send properties to the client
+      session.user.accessToken = token.accessToken;
+      session.user.id = token.id as string;
+      session.user.firstName = token.firstName;
+      session.user.lastName = token.lastName;
+      session.user.username = token.username;
+      return session;
+    },
+  },
   session: {
     strategy: "jwt",
   },
@@ -71,21 +92,16 @@ const handler = NextAuth({
     signIn: "/login", // opcional: tu página de login personalizada
   },
   secret: process.env.NEXTAUTH_SECRET,
-});
+};
+
+const handler = NextAuth(authOptions);
 
 // Wrapper para logging de peticiones GET
 const loggedGET = async (req: Request, context: { params: { nextauth: string[] } }) => {
-  console.log("📥 [NextAuth] GET request:", {
-    method: req.method,
-    url: req.url
-  });
-  
   try {
     const result = await handler(req, context);
-    console.log("📤 [NextAuth] GET response sent successfully");
     return result;
   } catch (error) {
-    console.error("💥 [NextAuth] GET handler error:", error);
     throw error;
   }
 };

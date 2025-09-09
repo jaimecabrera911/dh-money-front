@@ -46,9 +46,6 @@ export default function LoginAuth() {
         password,
       });
 
-      console.log("CREDENTIALS",email,password);
-      console.log("RES", res);
-
       if (res?.error) {
         toast.error('Credenciales incorrectas. Por favor, verificá tu email y contraseña.');
       } else {
