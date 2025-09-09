@@ -43,8 +43,8 @@ export const authOptions: NextAuthOptions = {
           const user={
             id: responseData.user.id,
             dni: responseData.user.dni,
-            firstName: responseData.user.firstname,
-            lastName: responseData.user.lastname,
+            firstName: responseData.user.firstName,
+            lastName: responseData.user.lastName,
             email: responseData.user.email,
             image: responseData.user.image,
             username: responseData.user.username,

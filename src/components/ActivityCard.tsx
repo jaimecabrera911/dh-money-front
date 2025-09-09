@@ -1,22 +1,86 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getTransactions } from "@/services/transactions-service";
 
-type ActivityItem = {
+type Transaction = {
   id: number;
-  title: string;
-  amount: string;
-  date: string;
+  accountId: number;
+  amount: number;
+  type: string;
+  description: string;
+  origin: string | null;
+  destination: string | null;
+  dated: string;
+  createdAt: string;
+  updatedAt: string;
 };
 
-const activities: ActivityItem[] = [
-  { id: 1, title: "Transferiste a Rodrigo", amount: "-$ 1265,57", date: "sábado" },
-  { id: 2, title: "Transfereriste a Consorcio", amount: "-$ 1265,57", date: "sábado" },
-  { id: 3, title: "Ingresaste dinero", amount: "-$ 1265,57", date: "sábado" },
-  { id: 4, title: "Te transfirieron dinero", amount: "-$ 1265,57", date: "sábado" },
-];
+type TransactionsResponse = {
+  transactions: Transaction[];
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+};
 
 export default function ActivityCard() {
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchTransactions = async () => {
+      try {
+        const data: TransactionsResponse = await getTransactions(1, 1, 4);
+        setTransactions(data.transactions);
+      } catch (error) {
+        console.error('Error fetching transactions:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTransactions();
+  }, []);
+
+  const formatAmount = (amount: number) => {
+    const sign = amount >= 0 ? '+' : '-';
+    return `${sign}$ ${Math.abs(amount).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  };
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('es-AR', { weekday: 'long' });
+  };
+
+  const getTransactionTitle = (transaction: Transaction) => {
+    switch (transaction.type) {
+      case 'transfer':
+        return transaction.destination ? `Transferiste a ${transaction.destination}` : 'Transferencia';
+      case 'deposit':
+        return transaction.origin ? `Ingresaste dinero desde ${transaction.origin}` : 'Ingresaste dinero';
+      case 'service_payment':
+        return transaction.destination ? `Pago a ${transaction.destination}` : 'Pago de servicio';
+      default:
+        return transaction.description || 'Transacción';
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="bg-white rounded-2xl shadow-md p-6 w-full">
+        <h2 className="text-lg font-bold mb-2 text-black">Tu actividad</h2>
+        <hr className="mb-4" />
+        <div className="flex justify-center items-center h-32">
+          <div className="text-gray-500">Cargando actividad...</div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white rounded-2xl shadow-md p-6 w-full">
       {/* Header */}
@@ -25,18 +89,18 @@ export default function ActivityCard() {
 
       {/* Lista de actividades */}
       <ul className="space-y-4">
-        {activities.map((item) => (
+        {transactions.map((transaction) => (
           <li
-            key={item.id}
+            key={transaction.id}
             className="flex items-center justify-between border-b pb-4 last:border-b-0 last:pb-0"
           >
             <div className="flex items-center space-x-3">
               <span className="w-6 h-6 rounded-full bg-[#c1fd35]" />
-              <span className="text-sm text-black">{item.title}</span>
+              <span className="text-sm text-black">{getTransactionTitle(transaction)}</span>
             </div>
             <div className="text-right">
-              <p className="text-sm font-medium text-black">{item.amount}</p>
-              <p className="text-xs text-gray-400">{item.date}</p>
+              <p className="text-sm font-medium text-black">{formatAmount(transaction.amount)}</p>
+              <p className="text-xs text-gray-400">{formatDate(transaction.dated)}</p>
             </div>
           </li>
         ))}

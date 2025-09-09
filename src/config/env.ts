@@ -58,7 +58,7 @@ export type DatabaseConfig = typeof databaseConfig;
 export type AppConfig = typeof appConfig;
 
 // Validar configuración al importar el módulo
-/*if (typeof window === 'undefined') {
+if (typeof window === 'undefined') {
   // Solo validar en el servidor
   try {
     console.log('✅ Variables de entorno cargadas correctamente');
@@ -70,4 +70,4 @@ export type AppConfig = typeof appConfig;
     console.error('❌ Error al cargar variables de entorno:', error);
     process.exit(1);
   }
-}*/
+}
