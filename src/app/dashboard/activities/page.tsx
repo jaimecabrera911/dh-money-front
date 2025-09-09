@@ -207,7 +207,7 @@ export default function ActivityPage() {
     }
 
     return filtered
-  }, [searchTerm, selectedPeriod])
+  }, [activities, searchTerm, selectedPeriod])
 
   const totalPages = Math.ceil(filteredActivities.length / itemsPerPage)
   const startIndex = (currentPage - 1) * itemsPerPage
@@ -222,14 +222,14 @@ export default function ActivityPage() {
 
   useMemo(() => {
     setCurrentPage(1)
-  }, [searchTerm, selectedPeriod])
+  }, [])
 
   const handleActivityClick = (activityId: number) => {
     router.push(`/dashboard/activities/${activityId}`)
   }
 
   return (
-    <div className="min-h-screen bg-stone-200 p-6">
+    <div className="min-h-screen p-6">
       <div className="max-w-4xl mx-auto space-y-4">
         {/* Search and Filter Section */}
         <div className="flex gap-3 relative">
