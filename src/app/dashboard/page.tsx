@@ -1,6 +1,5 @@
 import ResumeCard from "@/components/ResumeCard";
 import CustomButton from "@/components/ButtonDashboard";
-import SearchInput from "@/components/Search";
 import ActivityCard from "@/components/ActivityCard";
 
 export default function Dashboard() {

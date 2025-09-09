@@ -2,7 +2,7 @@
 
 type Card = {
     id: string;
-    last4: string;
+    numberId: string;
 };
 
 type CardListProps = {
@@ -11,6 +11,7 @@ type CardListProps = {
 };
 
 export default function CardList({ cards, onDeleteAction }: CardListProps) {
+
     const handleDelete = (id: string) => {
         if (onDeleteAction) {
             onDeleteAction(id);
@@ -31,7 +32,7 @@ export default function CardList({ cards, onDeleteAction }: CardListProps) {
                     >
                         <div className="flex items-center gap-3">
                             <span className="w-8 h-8 rounded-full bg-[#c1fd35]"></span>
-                            <span className="text-gray-900">Terminada en {card.last4}</span>
+                            <span className="text-gray-900">Terminada en {card.numberId.slice(-4)}</span>
                         </div>
 
                         <button
