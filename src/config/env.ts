@@ -20,7 +20,7 @@ function getOptionalEnvVar(name: string, defaultValue: string = ''): string {
 // Configuración de NextAuth
 export const nextAuthConfig = {
   url: getEnvVar('NEXTAUTH_URL', 'http://localhost:3003'),
-  secret: getEnvVar('NEXTAUTH_SECRET'),
+  secret: getEnvVar('NEXTAUTH_SECRET', 'secret'),
 } as const;
 
 // Configuración de API externa (simulación)
@@ -63,6 +63,7 @@ if (typeof window === 'undefined') {
   try {
     console.log('✅ Variables de entorno cargadas correctamente');
     console.log(`🌐 NextAuth URL: ${env.nextAuth.url}`);
+    console.log(`🔑 NextAuth Secret: ${env.nextAuth.secret}`);
     console.log(`🔗 API Externa: ${env.externalApi.url}`);
     console.log(`🗄️ Base de datos: ${env.database.url}`);
     console.log(`⚙️ Entorno: ${env.app.nodeEnv}`);

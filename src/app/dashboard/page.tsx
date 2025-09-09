@@ -14,7 +14,6 @@ export default function Dashboard() {
                 <CustomButton href="/dashboard" text="Pago de servicios"/>
             </div>
             <div>
-                <SearchInput className="mb-6"/>
                 <ActivityCard/>
             </div>
         </div>

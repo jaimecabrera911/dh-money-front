@@ -30,6 +30,7 @@ export default function AccountData({ cvu, alias }: AccountDataProps) {
                     <p className="text-gray-300">{cvu}</p>
                 </div>
                 <button
+                    title="Copiar CVU"
                     onClick={() => handleCopy(cvu, "CVU")}
                     className="text-[#c1fd35] hover:scale-110 transition"
                 >
@@ -44,6 +45,7 @@ export default function AccountData({ cvu, alias }: AccountDataProps) {
                     <p className="text-gray-300">{alias}</p>
                 </div>
                 <button
+                    title="Copiar Alias"
                     onClick={() => handleCopy(alias, "Alias")}
                     className="text-[#c1fd35] hover:scale-110 transition"
                 >
