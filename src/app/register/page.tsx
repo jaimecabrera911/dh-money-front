@@ -1,9 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Button from '@/components/Button';
+import toast from 'react-hot-toast';
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
@@ -22,9 +25,13 @@ export default function RegisterPage() {
       case 'firstName':
       case 'lastName':
       case 'dni':
-      case 'email':
       case 'phone':
         return value.trim() ? '' : 'Requerido';
+      case 'email': {
+        if (!value.trim()) return 'Requerido';
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(value) ? '' : 'Email inválido';
+      }
       case 'password': {
         const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,20}$/;
         return passwordRegex.test(value)
@@ -48,11 +55,18 @@ export default function RegisterPage() {
     }
   };
 
-  const handleBlur = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setTouched((prev) => ({ ...prev, [name]: true }));
-    const err = validateField(name, value);
-    setErrors((prev) => ({ ...prev, [name]: err }));
+  const handleBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    const { name } = e.target;
+    setTouched(prev => ({ ...prev, [name]: true }));
+    
+    // Validar el campo específico y actualizar errores
+    const fieldError = validateField(name, form[name as keyof typeof form]);
+    setErrors(prev => ({ ...prev, [name]: fieldError }));
+    
+    // Mostrar toast solo si hay error
+    if (fieldError) {
+      toast.error(fieldError);
+    }
   };
 
   const validate = () => {
@@ -65,12 +79,45 @@ export default function RegisterPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    console.log("Iniciando handleSubmit");
     // Marcar todos como tocados para mostrar errores si los hay
     setTouched(Object.keys(form).reduce((acc, key) => ({ ...acc, [key]: true }), {} as Record<string, boolean>));
-    if (!validate()) return;
-    // Aquí iría el submit/POST a tu API.
-    alert('Cuenta creada (demo).');
+    
+    console.log("Form data:", form);
+    
+    if (!validate()) {
+      console.log("Validación falló");
+      toast.error('Por favor, corrige los errores en el formulario');
+      return;
+    }
+    
+    console.log("Validación exitosa, procediendo...");
+    
+    try {
+      // Simular llamada a API de registro
+      // Aquí iría el POST real a tu API de registro
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(form),
+      });
+      
+      if (response.ok) {
+        console.log("Registro exitoso, navegando a /register/success");
+        toast.success('¡Cuenta creada exitosamente!');
+        router.push('/register/success');
+      } else {
+        const errorData = await response.json();
+        console.log("Error en el registro:", errorData);
+        toast.error(errorData.message || 'Error al crear la cuenta. Inténtalo nuevamente.');
+      }
+    } catch (error) {
+      console.error("Error en el registro:", error);
+      toast.error('Error de conexión. Inténtalo nuevamente.');
+    }
   };
 
   const inputBase = (hasError: boolean) => `w-full h-12 md:h-14 px-5 py-3 bg-white border-2 ${hasError ? 'border-[#ee3838]' : 'border-gray-300'} rounded-[10px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.1)] text-[#201f22] text-base md:text-lg font-sans font-normal focus:outline-none leading-6`;

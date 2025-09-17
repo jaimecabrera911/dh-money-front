@@ -99,7 +99,7 @@ export default function LoginAuth() {
               </Button>
 
               <Button 
-                onClick={() => {/* lógica de crear cuenta si aplica */}}
+                onClick={() => router.push('/register')}
                 variant="secondary"
                 className="w-full h-16 shadow-[0px_4px_4px_0px_rgba(0,0,0,0.1)]"
               >
