@@ -7,8 +7,8 @@ const ResumeCard = async () => {
     return (
         <div className="bg-black rounded-lg p-10 shadow-md">
             <div className="flex justify-end gap-4 mb-4 p-4">
-                <Link href="/dashboard">Ver Tarjetas</Link>
-                <Link href="/dashboard">Ver CVU</Link>
+                <Link href="/dashboard/cards">Ver Tarjetas</Link>
+                <Link href="/dashboard/profile">Ver CVU</Link>
             </div>
             <div>
                 <h2 className='font-bold mb-6 text-2xl'>Dinero Disponible</h2>

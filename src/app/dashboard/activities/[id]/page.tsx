@@ -21,8 +21,8 @@ export default function ActivityDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-200 p-6">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen">
+      <div className="mx-auto mt-10">
         <div className="bg-black rounded-xl p-8 text-white">
           {/* Header with status and date */}
           <div className="flex items-center justify-between mb-6">
